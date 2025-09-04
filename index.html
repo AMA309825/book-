@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شبكة التواصل المحلية</title>
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Utility Classes */
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        .slide-in { animation: slideIn 0.3s ease-out; }
+
+        /* Login/Register Styles */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .auth-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            min-width: 400px;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .auth-card h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        /* Main App Layout */
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+            background: #f5f7fa;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #667eea;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: white;
+            padding: 80px 20px 20px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-right: 280px;
+            padding: 100px 20px 20px;
+            max-width: 600px;
+        }
+
+        /* Friends List */
+        .friends-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .friend-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .friend-item:hover {
+            background: #f0f2ff;
+            transform: translateX(-5px);
+        }
+
+        .friend-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #667eea;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+        }
+
+        /* Posts */
+        .post-composer {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .post-composer textarea {
+            width: 100%;
+            border: none;
+            resize: none;
+            font-size: 16px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .post {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .post-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .post-content {
+            padding: 20px;
+        }
+
+        .post-media {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .post-interactions {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .interaction-btn {
+            background: none;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .interaction-btn:hover {
+            background: #f0f2ff;
+            color: #667eea;
+        }
+
+        .interaction-btn.liked {
+            color: #e74c3c;
+            background: #ffe6e6;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 50px auto;
+            max-width: 600px;
+            position: relative;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        /* Messenger Styles */
+        .messenger-layout {
+            display: flex;
+            height: calc(100vh - 80px);
+            margin-top: 80px;
+        }
+
+        .messenger-sidebar {
+            width: 300px;
+            background: white;
+            border-left: 1px solid #eee;
+        }
+
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f8f9fa;
+        }
+
+        .chat-header {
+            padding: 20px;
+            background: white;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 15px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .message.own {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            background: #667eea;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 18px;
+            max-width: 70%;
+        }
+
+        .message.own .message-content {
+            background: #28a745;
+        }
+
+        .message:not(.own) .message-content {
+            background: white;
+            color: #333;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .chat-input {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 16px;
+        }
+
+        /* Admin Panel Styles */
+        .admin-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .admin-section {
+            margin: 30px 0;
+        }
+
+        .admin-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .user-row, .report-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .user-row:hover, .report-row:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .user-info, .report-info {
+            flex: 1;
+        }
+
+        .user-actions, .report-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Search */
+        .search-container {
+            margin: 20px 0;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 16px;
+            background: white;
+        }
+
+        /* Privacy Settings */
+        .privacy-setting {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .privacy-setting:last-child {
+            border-bottom: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+            }
+            
+            .main-content {
+                margin-right: 0;
+                padding-top: 80px;
+            }
+            
+            .messenger-sidebar {
+                width: 100%;
+            }
+            
+            .auth-card {
+                min-width: 90%;
+                padding: 30px 20px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Success/Error Messages */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background: #cce7ff;
+            color: #004085;
+            border: 1px solid #b8daff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login/Register Screen -->
+    <div id="authScreen" class="auth-container">
+        <div class="auth-card fade-in">
+            <div id="loginForm">
+                <h2>تسجيل الدخول</h2>
+                <div id="loginError" class="alert alert-error hidden"></div>
+                <form>
+                    <div class="form-group">
+                        <label>رقم الهاتف المصري</label>
+                        <input type="tel" id="loginPhone" placeholder="01xxxxxxxxx" maxlength="11" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn">تسجيل الدخول</button>
+                    <button type="button" class="btn btn-secondary" onclick="showRegister()">إنشاء حساب جديد</button>
+                    <button type="button" class="btn btn-secondary" onclick="forgotPassword()">نسيت كلمة المرور؟</button>
+                </form>
+            </div>
+
+            <div id="registerForm" class="hidden">
+                <h2>إنشاء حساب جديد</h2>
+                <div id="registerError" class="alert alert-error hidden"></div>
+                <form>
+                    <div class="form-group">
+                        <label>رقم الهاتف المصري (11 رقماً)</label>
+                        <input type="tel" id="registerPhone" placeholder="01xxxxxxxxx" maxlength="11" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>تأكيد كلمة المرور</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الصورة الشخصية (اختيارية)</label>
+                        <input type="file" id="profileImage" accept="image/*">
+                    </div>
+                    <button type="submit" class="btn">إنشاء الحساب</button>
+                    <button type="button" class="btn btn-secondary" onclick="showLogin()">لديك حساب بالفعل؟</button>
+                </form>
+            </div>
+
+            <div id="adminLogin" class="hidden">
+                <h2>دخول المشرف</h2>
+                <div id="adminError" class="alert alert-error hidden"></div>
+                <form>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="adminEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="adminPassword" required>
+                    </div>
+                    <button type="submit" class="btn">دخول</button>
+                    <button type="button" class="btn btn-secondary" onclick="showLogin()">عودة للتسجيل العادي</button>
+                </form>
+            </div>
+        </div>
+        <div style="position: fixed; bottom: 20px; left: 20px;">
+            <button class="btn btn-secondary" onclick="showAdminLogin()">دخول المشرف</button>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">شبكة التواصل</div>
+                <div class="user-menu">
+                    <div class="search-container">
+                        <input type="text" id="searchUsers" class="search-input" placeholder="البحث عن الأصدقاء برقم الهاتف أو معرف المستخدم...">
+                    </div>
+                    <div class="user-avatar" id="currentUserAvatar"></div>
+                    <span id="currentUserName"></span>
+                    <button class="btn btn-secondary" onclick="logout()">تسجيل خروج</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- App Layout -->
+        <div class="app-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="friends-section">
+                    <h3>الأصدقاء</h3>
+                    <div id="friendsList"></div>
+                    
+                    <h3 style="margin-top: 30px;">طلبات الصداقة</h3>
+                    <div id="friendRequests"></div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <div id="feedView">
+                    <!-- Post Composer -->
+                    <div class="post-composer">
+                        <textarea id="postContent" placeholder="ماذا يدور في خاطرك؟" rows="3"></textarea>
+                        <div class="post-actions">
+                            <div>
+                                <input type="file" id="postMedia" accept="image/*,video/*,audio/*" style="display: none;">
+                                <button class="btn btn-secondary" onclick="document.getElementById('postMedia').click()">إرفاق ملف</button>
+                                <select id="postPrivacy">
+                                    <option value="public">عام</option>
+                                    <option value="friends">الأصدقاء فقط</option>
+                                    <option value="private">أنا فقط</option>
+                                </select>
+                            </div>
+                            <button class="btn" onclick="createPost()">نشر</button>
+                        </div>
+                        <div id="mediaPreview"></div>
+                    </div>
+
+                    <!-- Posts Feed -->
+                    <div id="postsFeed"></div>
+                </div>
+
+                <!-- Profile View -->
+                <div id="profileView" class="hidden">
+                    <div class="admin-panel">
+                        <h2>الملف الشخصي</h2>
+                        <div id="profileInfo"></div>
+                        <div id="profilePosts"></div>
+                    </div>
+                </div>
+
+                <!-- Search Results -->
+                <div id="searchResults" class="hidden">
+                    <div class="admin-panel">
+                        <h2>نتائج البحث</h2>
+                        <div id="searchResultsList"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="hidden">
+        <div class="container">
+            <header class="header">
+                <div class="header-content">
+                    <div class="logo">لوحة المشرف</div>
+                    <div class="user-menu">
+                        <button class="btn btn-secondary" onclick="logout()">تسجيل خروج</button>
+                    </div>
+                </div>
+            </header>
+
+            <div style="padding-top: 100px;">
+                <div class="admin-panel">
+                    <h2>إدارة النظام</h2>
+                    
+                    <!-- Backup/Restore -->
+                    <div class="admin-section">
+                        <h3>نسخ احتياطي</h3>
+                        <button class="btn" onclick="exportData()">تصدير البيانات</button>
+                        <input type="file" id="importData" accept=".json" style="display: none;" onchange="importData()">
+                        <button class="btn btn-secondary" onclick="document.getElementById('importData').click()">استيراد البيانات</button>
+                    </div>
+
+                    <!-- User Management -->
+                    <div class="admin-section">
+                        <h3>إدارة المستخدمين</h3>
+                        <div id="usersList"></div>
+                    </div>
+
+                    <!-- Reports Management -->
+                    <div class="admin-section">
+                        <h3>إدارة البلاغات</h3>
+                        <div id="reportsList"></div>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="admin-section">
+                        <h3>إحصائيات</h3>
+                        <div id="systemStats"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Messenger -->
+    <div id="messengerModal" class="modal">
+        <div class="modal-content" style="max-width: 900px; height: 80vh;">
+            <div class="modal-header">
+                <h3>المراسلة</h3>
+                <button class="close-modal" onclick="closeMessenger()">&times;</button>
+            </div>
+            <div class="messenger-layout">
+                <div class="messenger-sidebar">
+                    <h4 style="padding: 20px; border-bottom: 1px solid #eee;">المحادثات</h4>
+                    <div id="chatsList"></div>
+                </div>
+                <div class="chat-area">
+                    <div class="chat-header" id="chatHeader">
+                        <div class="friend-avatar" id="chatAvatar"></div>
+                        <div style="margin-right: 15px;">
+                            <div id="chatName"></div>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div style="text-align: center; color: #999; padding: 50px;">اختر محادثة لبدء المراسلة</div>
+                    </div>
+                    <div class="chat-input" id="chatInputArea" style="display: none;">
+                        <input type="file" id="chatMedia" accept="image/*,video/*,audio/*" style="display: none;">
+                        <button class="btn btn-secondary" onclick="document.getElementById('chatMedia').click()">📎</button>
+                        <input type="text" id="chatInput" placeholder="اكتب رسالة...">
+                        <button class="btn" onclick="sendMessage()">إرسال</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generic Modal -->
+    <div id="genericModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle"></h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let currentUser = null;
+        let currentChat = null;
+        let allUsers = [];
+        let allPosts = [];
+        let allFriends = [];
+        let allMessages = [];
+        let allReports = [];
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+            loadData();
+        });
+
+        function initializeApp() {
+            // Check if user is logged in
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                if (currentUser.email === 'anas011mo81@gmail.com' && currentUser.isAdmin) {
+                    showAdminPanel();
+                } else {
+                    showMainApp();
+                }
+            } else {
+                showAuthScreen();
+            }
+        }
+
+        function setupEventListeners() {
+            // Login form
+            document.querySelector('#loginForm form').addEventListener('submit', handleLogin);
+            
+            // Register form  
+            document.querySelector('#registerForm form').addEventListener('submit', handleRegister);
+            
+            // Admin login form
+            document.querySelector('#adminLogin form').addEventListener('submit', handleAdminLogin);
+            
+            // Search functionality
+            document.getElementById('searchUsers').addEventListener('input', debounce(searchUsers, 300));
+            
+            // Post media preview
+            document.getElementById('postMedia').addEventListener('change', previewPostMedia);
+            
+            // Chat media
+            document.getElementById('chatMedia').addEventListener('change', handleChatMedia);
+            
+            // Chat input
+            document.getElementById('chatInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        }
+
+        // Authentication Functions
+        function handleLogin(e) {
+            e.preventDefault();
+            const phone = document.getElementById('loginPhone').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!validateEgyptianPhone(phone)) {
+                showError('loginError', 'رقم الهاتف يجب أن يكون مصرياً مكوناً من 11 رقماً');
+                return;
+            }
+            
+            const users = getUsers();
+            const user = users.find(u => u.phone === phone && u.password === password && !u.banned);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                showMainApp();
+                showSuccess('تم تسجيل الدخول بنجاح!');
+            } else {
+                showError('loginError', 'رقم الهاتف أو كلمة المرور غير صحيحة أو الحساب محظور');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const phone = document.getElementById('registerPhone').value.trim();
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const profileImageFile = document.getElementById('profileImage').files[0];
+            
+            // Validation
+            if (!validateEgyptianPhone(phone)) {
+                showError('registerError', 'رقم الهاتف يجب أن يكون مصرياً مكوناً من 11 رقماً');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showError('registerError', 'كلمة المرور وتأكيد كلمة المرور غير متطابقان');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showError('registerError', 'كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+                return;
+            }
+            
+            const users = getUsers();
+            const bannedPhones = getBannedPhones();
+            
+            // Check if phone is banned
+            if (bannedPhones.includes(phone)) {
+                showError('registerError', 'هذا الرقم محظور ولا يمكن استخدامه للتسجيل');
+                return;
+            }
+            
+            // Check if phone already exists
+            if (users.find(u => u.phone === phone)) {
+                showError('registerError', 'رقم الهاتف مسجل بالفعل');
+                return;
+            }
+            
+            // Check if email already exists
+            if (users.find(u => u.email === email)) {
+                showError('registerError', 'البريد الإلكتروني مسجل بالفعل');
+                return;
+            }
+            
+            // Process profile image
+            let profileImage = null;
+            if (profileImageFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profileImage = e.target.result;
+                    completeRegistration();
+                };
+                reader.readAsDataURL(profileImageFile);
+            } else {
+                completeRegistration();
+            }
+            
+            function completeRegistration() {
+                const userId = generateUserId();
+                const newUser = {
+                    id: userId,
+                    phone: phone,
+                    name: name,
+                    email: email,
+                    password: password,
+                    profileImage: profileImage,
+                    createdAt: new Date().toISOString(),
+                    banned: false,
+                    privacySettings: {
+                        posts: 'public',
+                        profile: 'public'
+                    }
+                };
+                
+                users.push(newUser);
+                saveUsers(users);
+                
+                currentUser = newUser;
+                localStorage.setItem('currentUser', JSON.stringify(newUser));
+                showMainApp();
+                showSuccess('تم إنشاء الحساب بنجاح!');
+            }
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value;
+            
+            if (email === 'anas011mo81@gmail.com' && password === 'mo') {
+                currentUser = {
+                    id: 'admin',
+                    name: 'المشرف العام',
+                    email: email,
+                    isAdmin: true
+                };
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showAdminPanel();
+                showSuccess('مرحباً بك في لوحة المشرف!');
+            } else {
+                showError('adminError', 'بيانات الدخول غير صحيحة');
+            }
+        }
+
+        // UI Functions
+        function showAuthScreen() {
+            document.getElementById('authScreen').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('adminPanel').classList.add('hidden');
+        }
+
+        function showMainApp() {
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            document.getElementById('adminPanel').classList.add('hidden');
+            
+            updateUserInterface();
+            loadFeed();
+            loadFriends();
+            loadFriendRequests();
+        }
+
+        function showAdminPanel() {
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('adminPanel').classList.remove('hidden');
+            
+            loadAdminData();
+        }
+
+        function showLogin() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('adminLogin').classList.add('hidden');
+            clearErrors();
+        }
+
+        function showRegister() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+            document.getElementById('adminLogin').classList.add('hidden');
+            clearErrors();
+        }
+
+        function showAdminLogin() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('adminLogin').classList.remove('hidden');
+            clearErrors();
+        }
+
+        function updateUserInterface() {
+            document.getElementById('currentUserName').textContent = currentUser.name;
+            document.getElementById('currentUserAvatar').textContent = currentUser.name.charAt(0);
+            
+            if (currentUser.profileImage) {
+                document.getElementById('currentUserAvatar').style.backgroundImage = `url(${currentUser.profileImage})`;
+                document.getElementById('currentUserAvatar').style.backgroundSize = 'cover';
+                document.getElementById('currentUserAvatar').textContent = '';
+            }
+        }
+
+        // Data Management Functions
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('users') || '[]');
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        function getPosts() {
+            return JSON.parse(localStorage.getItem('posts') || '[]');
+        }
+
+        function savePosts(posts) {
+            localStorage.setItem('posts', JSON.stringify(posts));
+        }
+
+        function getFriendships() {
+            return JSON.parse(localStorage.getItem('friendships') || '[]');
+        }
+
+        function saveFriendships(friendships) {
+            localStorage.setItem('friendships', JSON.stringify(friendships));
+        }
+
+        function getFriendRequests() {
+            return JSON.parse(localStorage.getItem('friendRequests') || '[]');
+        }
+
+        function saveFriendRequests(requests) {
+            localStorage.setItem('friendRequests', JSON.stringify(requests));
+        }
+
+        function getMessages() {
+            return JSON.parse(localStorage.getItem('messages') || '[]');
+        }
+
+        function saveMessages(messages) {
+            localStorage.setItem('messages', JSON.stringify(messages));
+        }
+
+        function getReports() {
+            return JSON.parse(localStorage.getItem('reports') || '[]');
+        }
+
+        function saveReports(reports) {
+            localStorage.setItem('reports', JSON.stringify(reports));
+        }
+
+        function getBannedPhones() {
+            return JSON.parse(localStorage.getItem('bannedPhones') || '[]');
+        }
+
+        function saveBannedPhones(phones) {
+            localStorage.setItem('bannedPhones', JSON.stringify(phones));
+        }
+
+        // Post Functions
+        function createPost() {
+            const content = document.getElementById('postContent').value.trim();
+            const privacy = document.getElementById('postPrivacy').value;
+            const mediaFile = document.getElementById('postMedia').files[0];
+            
+            if (!content && !mediaFile) {
+                showError(null, 'يجب إضافة محتوى أو مرفق');
+                return;
+            }
+            
+            if (mediaFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    savePost(content, privacy, e.target.result, mediaFile.type);
+                };
+                reader.readAsDataURL(mediaFile);
+            } else {
+                savePost(content, privacy, null, null);
+            }
+        }
+
+        function savePost(content, privacy, mediaData, mediaType) {
+            const posts = getPosts();
+            const newPost = {
+                id: generateId(),
+                authorId: currentUser.id,
+                authorName: currentUser.name,
+                authorImage: currentUser.profileImage,
+                content: content,
+                media: mediaData,
+                mediaType: mediaType,
+                privacy: privacy,
+                likes: [],
+                comments: [],
+                shares: 0,
+                createdAt: new Date().toISOString()
+            };
+            
+            posts.unshift(newPost);
+            savePosts(posts);
+            
+            // Clear form
+            document.getElementById('postContent').value = '';
+            document.getElementById('postMedia').value = '';
+            document.getElementById('mediaPreview').innerHTML = '';
+            
+            loadFeed();
+            showSuccess('تم نشر المنشور بنجاح!');
+        }
+
+        function loadFeed() {
+            const posts = getPosts();
+            const friendships = getFriendships();
+            const userFriends = friendships.filter(f => 
+                f.user1 === currentUser.id || f.user2 === currentUser.id
+            ).map(f => f.user1 === currentUser.id ? f.user2 : f.user1);
+            
+            const visiblePosts = posts.filter(post => {
+                if (post.authorId === currentUser.id) return true;
+                if (post.privacy === 'public') return true;
+                if (post.privacy === 'friends' && userFriends.includes(post.authorId)) return true;
+                return false;
+            });
+            
+            const feedHTML = visiblePosts.map(post => createPostHTML(post)).join('');
+            document.getElementById('postsFeed').innerHTML = feedHTML;
+        }
+
+        function createPostHTML(post) {
+            const isLiked = post.likes.includes(currentUser.id);
+            const mediaHTML = post.media ? createMediaHTML(post.media, post.mediaType) : '';
+            const canReport = post.authorId !== currentUser.id;
+            
+            return `
+                <div class="post" data-post-id="${post.id}">
+                    <div class="post-header">
+                        <div class="friend-avatar">${post.authorName.charAt(0)}</div>
+                        <div style="margin-right: 15px; flex: 1;">
+                            <div style="font-weight: bold;">${post.authorName}</div>
+                            <div style="color: #666; font-size: 14px;">${formatDate(post.createdAt)}</div>
+                        </div>
+                        <div style="position: relative;">
+                            <button class="btn btn-secondary" onclick="togglePostMenu('${post.id}')">⋯</button>
+                            <div id="postMenu-${post.id}" class="hidden" style="position: absolute; top: 100%; right: 0; background: white; border: 1px solid #ddd; border-radius: 10px; padding: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); z-index: 100; min-width: 150px;">
+                                <button onclick="copyPostLink('${post.id}')" style="display: block; width: 100%; text-align: right; background: none; border: none; padding: 10px; cursor: pointer;">نسخ الرابط</button>
+                                ${canReport ? '<button onclick="reportPost(\'' + post.id + '\')" style="display: block; width: 100%; text-align: right; background: none; border: none; padding: 10px; cursor: pointer; color: #dc3545;">إبلاغ</button>' : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>${post.content}</p>
+                        ${mediaHTML}
+                    </div>
+                    <div class="post-interactions">
+                        <button class="interaction-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${post.id}')">
+                            ❤️ ${post.likes.length}
+                        </button>
+                        <button class="interaction-btn" onclick="showComments('${post.id}')">
+                            💬 ${post.comments.length}
+                        </button>
+                        <button class="interaction-btn" onclick="sharePost('${post.id}')">
+                            🔄 ${post.shares}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createMediaHTML(media, mediaType) {
+            if (mediaType.startsWith('image/')) {
+                return `<img src="${media}" class="post-media" alt="صورة">`;
+            } else if (mediaType.startsWith('video/')) {
+                return `<video src="${media}" class="post-media" controls></video>`;
+            } else if (mediaType.startsWith('audio/')) {
+                return `<audio src="${media}" controls style="width: 100%; margin: 10px 0;"></audio>`;
+            }
+            return '';
+        }
+
+        function previewPostMedia() {
+            const file = document.getElementById('postMedia').files[0];
+            const preview = document.getElementById('mediaPreview');
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const mediaHTML = createMediaHTML(e.target.result, file.type);
+                    preview.innerHTML = `
+                        <div style="margin-top: 15px; position: relative;">
+                            ${mediaHTML}
+                            <button onclick="clearMediaPreview()" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.7); color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer;">×</button>
+                        </div>
+                    `;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function clearMediaPreview() {
+            document.getElementById('mediaPreview').innerHTML = '';
+            document.getElementById('postMedia').value = '';
+        }
+
+        // Friends Functions
+        function loadFriends() {
+            const friendships = getFriendships();
+            const users = getUsers();
+            const userFriends = friendships
+                .filter(f => f.user1 === currentUser.id || f.user2 === currentUser.id)
+                .map(f => {
+                    const friendId = f.user1 === currentUser.id ? f.user2 : f.user1;
+                    const friend = users.find(u => u.id === friendId);
+                    return friend;
+                })
+                .filter(f => f && !f.banned);
+            
+            const friendsHTML = userFriends.map(friend => `
+                <div class="friend-item" onclick="openChat('${friend.id}')">
+                    <div class="friend-avatar">${friend.name.charAt(0)}</div>
+                    <div>
+                        <div style="font-weight: bold;">${friend.name}</div>
+                        <div style="color: #666; font-size: 14px;">متاح</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('friendsList').innerHTML = friendsHTML || '<p style="text-align: center; color: #666;">لا توجد أصدقاء</p>';
+        }
+
+        function loadFriendRequests() {
+            const requests = getFriendRequests();
+            const users = getUsers();
+            const pendingRequests = requests
+                .filter(r => r.toUserId === currentUser.id && r.status === 'pending')
+                .map(r => {
+                    const requester = users.find(u => u.id === r.fromUserId);
+                    return requester ? {request: r, user: requester} : null;
+                })
+                .filter(r => r);
+            
+            const requestsHTML = pendingRequests.map(({request, user}) => `
+                <div class="friend-item">
+                    <div class="friend-avatar">${user.name.charAt(0)}</div>
+                    <div style="flex: 1; margin-right: 15px;">
+                        <div style="font-weight: bold;">${user.name}</div>
+                        <div style="color: #666; font-size: 14px;">${user.phone}</div>
+                    </div>
+                    <div>
+                        <button class="btn btn-success" style="padding: 5px 10px; font-size: 12px;" onclick="handleFriendRequest('${request.id}', 'accept')">قبول</button>
+                        <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" onclick="handleFriendRequest('${request.id}', 'reject')">رفض</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('friendRequests').innerHTML = requestsHTML || '<p style="text-align: center; color: #666;">لا توجد طلبات</p>';
+        }
+
+        function searchUsers() {
+            const query = document.getElementById('searchUsers').value.trim();
+            if (!query) {
+                document.getElementById('searchResults').classList.add('hidden');
+                document.getElementById('feedView').classList.remove('hidden');
+                return;
+            }
+            
+            const users = getUsers();
+            const results = users.filter(user => 
+                user.id !== currentUser.id && 
+                !user.banned &&
+                (user.phone.includes(query) || user.id.includes(query) || user.name.includes(query))
+            );
+            
+            const friendships = getFriendships();
+            const requests = getFriendRequests();
+            
+            const resultsHTML = results.map(user => {
+                const isFriend = friendships.some(f => 
+                    (f.user1 === currentUser.id && f.user2 === user.id) ||
+                    (f.user2 === currentUser.id && f.user1 === user.id)
+                );
+                
+                const hasPendingRequest = requests.some(r => 
+                    ((r.fromUserId === currentUser.id && r.toUserId === user.id) ||
+                     (r.toUserId === currentUser.id && r.fromUserId === user.id)) &&
+                    r.status === 'pending'
+                );
+                
+                let actionButton = '';
+                if (isFriend) {
+                    actionButton = '<span style="color: #28a745;">صديق</span>';
+                } else if (hasPendingRequest) {
+                    actionButton = '<span style="color: #ffc107;">طلب مرسل</span>';
+                } else {
+                    actionButton = `<button class="btn" onclick="sendFriendRequest('${user.id}')">إضافة صديق</button>`;
+                }
+                
+                return `
+                    <div class="user-row">
+                        <div class="user-info">
+                            <div class="friend-avatar">${user.name.charAt(0)}</div>
+                            <div style="margin-right: 15px;">
+                                <div style="font-weight: bold;">${user.name}</div>
+                                <div style="color: #666;">معرف: ${user.id}</div>
+                                <div style="color: #666;">هاتف: ${user.phone}</div>
+                            </div>
+                        </div>
+                        <div class="user-actions">
+                            ${actionButton}
+                            <button class="btn btn-secondary" onclick="viewProfile('${user.id}')">عرض الملف</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('searchResultsList').innerHTML = resultsHTML || '<p style="text-align: center; color: #666;">لم يتم العثور على نتائج</p>';
+            document.getElementById('feedView').classList.add('hidden');
+            document.getElementById('searchResults').classList.remove('hidden');
+        }
+
+        function sendFriendRequest(userId) {
+            const requests = getFriendRequests();
+            const newRequest = {
+                id: generateId(),
+                fromUserId: currentUser.id,
+                toUserId: userId,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+            
+            requests.push(newRequest);
+            saveFriendRequests(requests);
+            
+            searchUsers(); // Refresh search results
+            showSuccess('تم إرسال طلب الصداقة!');
+        }
+
+        function handleFriendRequest(requestId, action) {
+            const requests = getFriendRequests();
+            const requestIndex = requests.findIndex(r => r.id === requestId);
+            
+            if (requestIndex !== -1) {
+                const request = requests[requestIndex];
+                
+                if (action === 'accept') {
+                    // Create friendship
+                    const friendships = getFriendships();
+                    friendships.push({
+                        id: generateId(),
+                        user1: request.fromUserId,
+                        user2: request.toUserId,
+                        createdAt: new Date().toISOString()
+                    });
+                    saveFriendships(friendships);
+                    
+                    request.status = 'accepted';
+                    showSuccess('تم قبول طلب الصداقة!');
+                } else {
+                    request.status = 'rejected';
+                }
+                
+                saveFriendRequests(requests);
+                loadFriends();
+                loadFriendRequests();
+            }
+        }
+
+        // Messaging Functions
+        function openChat(friendId) {
+            const users = getUsers();
+            const friend = users.find(u => u.id === friendId);
+            
+            if (!friend) return;
+            
+            currentChat = friend;
+            
+            // Update chat header
+            document.getElementById('chatName').textContent = friend.name;
+            document.getElementById('chatAvatar').textContent = friend.name.charAt(0);
+            
+            // Load messages
+            loadChatMessages();
+            
+            // Show messenger
+            document.getElementById('messengerModal').style.display = 'block';
+            document.getElementById('chatInputArea').style.display = 'flex';
+            
+            // Load chats list
+            loadChatsList();
+        }
+
+        function loadChatsList() {
+            const friendships = getFriendships();
+            const users = getUsers();
+            const messages = getMessages();
+            
+            const userFriends = friendships
+                .filter(f => f.user1 === currentUser.id || f.user2 === currentUser.id)
+                .map(f => {
+                    const friendId = f.user1 === currentUser.id ? f.user2 : f.user1;
+                    const friend = users.find(u => u.id === friendId);
+                    
+                    // Get last message with this friend
+                    const friendMessages = messages.filter(m => 
+                        (m.fromUserId === currentUser.id && m.toUserId === friendId) ||
+                        (m.fromUserId === friendId && m.toUserId === currentUser.id)
+                    );
+                    
+                    const lastMessage = friendMessages[friendMessages.length - 1];
+                    
+                    return {
+                        friend,
+                        lastMessage: lastMessage ? lastMessage.content.substring(0, 30) + '...' : 'بدء محادثة',
+                        lastTime: lastMessage ? formatDate(lastMessage.createdAt) : ''
+                    };
+                })
+                .filter(f => f.friend);
+            
+            const chatsHTML = userFriends.map(({friend, lastMessage, lastTime}) => `
+                <div class="friend-item ${currentChat && currentChat.id === friend.id ? 'active' : ''}" onclick="openChat('${friend.id}')">
+                    <div class="friend-avatar">${friend.name.charAt(0)}</div>
+                    <div style="flex: 1; margin-right: 15px;">
+                        <div style="font-weight: bold;">${friend.name}</div>
+                        <div style="color: #666; font-size: 14px;">${lastMessage}</div>
+                    </div>
+                    <div style="color: #999; font-size: 12px;">${lastTime}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('chatsList').innerHTML = chatsHTML || '<p style="text-align: center; color: #666; padding: 20px;">لا توجد محادثات</p>';
+        }
+
+        function loadChatMessages() {
+            if (!currentChat) return;
+            
+            const messages = getMessages();
+            const filteredMessages = messages.filter(m => 
+                (m.fromUserId === currentUser.id && m.toUserId === currentChat.id) ||
+                (m.fromUserId === currentChat.id && m.toUserId === currentUser.id)
+            );
+            
+            const messagesHTML = filteredMessages.map(message => {
+                const isOwn = message.fromUserId === currentUser.id;
+                const mediaHTML = message.media ? createMediaHTML(message.media, message.mediaType) : '';
+                
+                return `
+                    <div class="message ${isOwn ? 'own' : ''}">
+                        <div class="message-content">
+                            <p>${message.content}</p>
+                            ${mediaHTML}
+                            <div style="font-size: 12px; opacity: 0.7; margin-top: 5px;">
+                                ${formatTime(message.createdAt)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('chatMessages').innerHTML = messagesHTML || '<div style="text-align: center; color: #999; padding: 50px;">لا توجد رسائل بعد</div>';
+            
+            // Scroll to bottom
+            const chatContainer = document.getElementById('chatMessages');
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const content = input.value.trim();
+            const mediaFile = document.getElementById('chatMedia').files[0];
+            
+            if (!content && !mediaFile) return;
+            
+            if (mediaFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    saveMessage(content || 'مرفق', e.target.result, mediaFile.type);
+                    document.getElementById('chatMedia').value = '';
+                };
+                reader.readAsDataURL(mediaFile);
+            } else {
+                saveMessage(content, null, null);
+            }
+            
+            input.value = '';
+        }
+
+        function saveMessage(content, mediaData, mediaType) {
+            const messages = getMessages();
+            const newMessage = {
+                id: generateId(),
+                fromUserId: currentUser.id,
+                toUserId: currentChat.id,
+                content: content,
+                media: mediaData,
+                mediaType: mediaType,
+                createdAt: new Date().toISOString()
+            };
+            
+            messages.push(newMessage);
+            saveMessages(messages);
+            
+            loadChatMessages();
+            loadChatsList();
+        }
+
+        function handleChatMedia() {
+            // Auto send media when selected
+            sendMessage();
+        }
+
+        function closeMessenger() {
+            document.getElementById('messengerModal').style.display = 'none';
+            currentChat = null;
+        }
+
+        // Post Interactions
+        function toggleLike(postId) {
+            const posts = getPosts();
+            const post = posts.find(p => p.id === postId);
+            
+            if (post) {
+                const likeIndex = post.likes.indexOf(currentUser.id);
+                if (likeIndex > -1) {
+                    post.likes.splice(likeIndex, 1);
+                } else {
+                    post.likes.push(currentUser.id);
+                }
+                
+                savePosts(posts);
+                loadFeed();
+            }
+        }
+
+        function sharePost(postId) {
+            const posts = getPosts();
+            const post = posts.find(p => p.id === postId);
+            
+            if (post) {
+                post.shares++;
+                savePosts(posts);
+                loadFeed();
+                showSuccess('تم مشاركة المنشور!');
+            }
+        }
+
+        function togglePostMenu(postId) {
+            const menu = document.getElementById(`postMenu-${postId}`);
+            const allMenus = document.querySelectorAll('[id^="postMenu-"]');
+            
+            // Hide all other menus
+            allMenus.forEach(m => {
+                if (m.id !== `postMenu-${postId}`) {
+                    m.classList.add('hidden');
+                }
+            });
+            
+            menu.classList.toggle('hidden');
+        }
+
+        function copyPostLink(postId) {
+            const link = `${window.location.origin}${window.location.pathname}#/post/${postId}`;
+            navigator.clipboard.writeText(link).then(() => {
+                showSuccess('تم نسخ رابط المنشور!');
+            });
+            
+            // Hide menu
+            document.getElementById(`postMenu-${postId}`).classList.add('hidden');
+        }
+
+        function reportPost(postId) {
+            const reason = prompt('سبب الإبلاغ:');
+            if (!reason) return;
+            
+            const reports = getReports();
+            const newReport = {
+                id: generateId(),
+                type: 'post',
+                targetId: postId,
+                reporterId: currentUser.id,
+                reporterName: currentUser.name,
+                reason: reason,
+                createdAt: new Date().toISOString(),
+                status: 'pending'
+            };
+            
+            reports.push(newReport);
+            saveReports(reports);
+            
+            showSuccess('تم إرسال البلاغ بنجاح');
+            
+            // Hide menu
+            document.getElementById(`postMenu-${postId}`).classList.add('hidden');
+        }
+
+        // Admin Functions
+        function loadAdminData() {
+            loadAdminUsers();
+            loadAdminReports();
+            loadAdminStats();
+        }
+
+        function loadAdminUsers() {
+            const users = getUsers();
+            const usersHTML = users.map(user => `
+                <div class="user-row">
+                    <div class="user-info">
+                        <div><strong>${user.name}</strong></div>
+                        <div>هاتف: ${user.phone}</div>
+                        <div>إيميل: ${user.email}</div>
+                        <div>معرف: ${user.id}</div>
+                        <div>تاريخ التسجيل: ${formatDate(user.createdAt)}</div>
+                        <div>الحالة: ${user.banned ? 'محظور' : 'نشط'}</div>
+                    </div>
+                    <div class="user-actions">
+                        ${user.banned ? 
+                            `<button class="btn btn-success" onclick="unbanUser('${user.id}')">رفع الحظر</button>` :
+                            `<button class="btn btn-danger" onclick="banUser('${user.id}')">حظر</button>`
+                        }
+                        <button class="btn btn-danger" onclick="deleteUser('${user.id}')">حذف</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('usersList').innerHTML = usersHTML || '<p>لا توجد مستخدمون</p>';
+        }
+
+        function loadAdminReports() {
+            const reports = getReports();
+            const users = getUsers();
+            const posts = getPosts();
+            
+            const reportsHTML = reports.map(report => {
+                const reporter = users.find(u => u.id === report.reporterId);
+                let targetInfo = 'غير معروف';
+                
+                if (report.type === 'post') {
+                    const post = posts.find(p => p.id === report.targetId);
+                    targetInfo = post ? `منشور: ${post.content.substring(0, 50)}...` : 'منشور محذوف';
+                }
+                
+                return `
+                    <div class="report-row">
+                        <div class="report-info">
+                            <div><strong>البلاغ من:</strong> ${reporter ? reporter.name : 'مجهول'}</div>
+                            <div><strong>الهدف:</strong> ${targetInfo}</div>
+                            <div><strong>السبب:</strong> ${report.reason}</div>
+                            <div><strong>التاريخ:</strong> ${formatDate(report.createdAt)}</div>
+                            <div><strong>الحالة:</strong> ${report.status === 'pending' ? 'معلق' : 'مراجع'}</div>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn btn-danger" onclick="deleteReportedContent('${report.id}')">حذف المحتوى</button>
+                            <button class="btn btn-secondary" onclick="dismissReport('${report.id}')">تجاهل البلاغ</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('reportsList').innerHTML = reportsHTML || '<p>لا توجد بلاغات</p>';
+        }
+
+        function loadAdminStats() {
+            const users = getUsers();
+            const posts = getPosts();
+            const reports = getReports();
+            
+            const stats = {
+                totalUsers: users.length,
+                bannedUsers: users.filter(u => u.banned).length,
+                totalPosts: posts.length,
+                totalReports: reports.length,
+                pendingReports: reports.filter(r => r.status === 'pending').length
+            };
+            
+            document.getElementById('systemStats').innerHTML = `
+                <div class="admin-section">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; text-align: center;">
+                            <h4>إجمالي المستخدمين</h4>
+                            <div style="font-size: 2rem; color: #1976d2;">${stats.totalUsers}</div>
+                        </div>
+                        <div style="background: #ffebee; padding: 20px; border-radius: 10px; text-align: center;">
+                            <h4>المستخدمون المحظورون</h4>
+                            <div style="font-size: 2rem; color: #d32f2f;">${stats.bannedUsers}</div>
+                        </div>
+                        <div style="background: #e8f5e8; padding: 20px; border-radius: 10px; text-align: center;">
+                            <h4>إجمالي المنشورات</h4>
+                            <div style="font-size: 2rem; color: #388e3c;">${stats.totalPosts}</div>
+                        </div>
+                        <div style="background: #fff3e0; padding: 20px; border-radius: 10px; text-align: center;">
+                            <h4>البلاغات المعلقة</h4>
+                            <div style="font-size: 2rem; color: #f57c00;">${stats.pendingReports}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function banUser(userId) {
+            if (confirm('هل أنت متأكد من حظر هذا المستخدم؟')) {
+                const users = getUsers();
+                const user = users.find(u => u.id === userId);
+                
+                if (user) {
+                    user.banned = true;
+                    saveUsers(users);
+                    
+                    // Add phone to banned list
+                    const bannedPhones = getBannedPhones();
+                    if (!bannedPhones.includes(user.phone)) {
+                        bannedPhones.push(user.phone);
+                        saveBannedPhones(bannedPhones);
+                    }
+                    
+                    loadAdminUsers();
+                    loadAdminStats();
+                    showSuccess('تم حظر المستخدم بنجاح');
+                }
+            }
+        }
+
+        function unbanUser(userId) {
+            const users = getUsers();
+            const user = users.find(u => u.id === userId);
+            
+            if (user) {
+                user.banned = false;
+                saveUsers(users);
+                loadAdminUsers();
+                loadAdminStats();
+                showSuccess('تم رفع الحظر عن المستخدم');
+            }
+        }
+
+        function deleteUser(userId) {
+            if (confirm('هل أنت متأكد من حذف هذا المستخدم؟ سيتم حذف جميع منشوراته ورسائله.')) {
+                const users = getUsers();
+                const userIndex = users.findIndex(u => u.id === userId);
+                
+                if (userIndex > -1) {
+                    const user = users[userIndex];
+                    
+                    // Add phone to banned list
+                    const bannedPhones = getBannedPhones();
+                    if (!bannedPhones.includes(user.phone)) {
+                        bannedPhones.push(user.phone);
+                        saveBannedPhones(bannedPhones);
+                    }
+                    
+                    users.splice(userIndex, 1);
+                    saveUsers(users);
+                    
+                    // Delete user's posts
+                    const posts = getPosts();
+                    const filteredPosts = posts.filter(p => p.authorId !== userId);
+                    savePosts(filteredPosts);
+                    
+                    // Delete user's messages
+                    const messages = getMessages();
+                    const filteredMessages = messages.filter(m => 
+                        m.fromUserId !== userId && m.toUserId !== userId
+                    );
+                    saveMessages(filteredMessages);
+                    
+                    // Delete friendships
+                    const friendships = getFriendships();
+                    const filteredFriendships = friendships.filter(f => 
+                        f.user1 !== userId && f.user2 !== userId
+                    );
+                    saveFriendships(filteredFriendships);
+                    
+                    loadAdminData();
+                    showSuccess('تم حذف المستخدم وجميع بياناته');
+                }
+            }
+        }
+
+        function deleteReportedContent(reportId) {
+            const reports = getReports();
+            const report = reports.find(r => r.id === reportId);
+            
+            if (report && report.type === 'post') {
+                const posts = getPosts();
+                const postIndex = posts.findIndex(p => p.id === report.targetId);
+                
+                if (postIndex > -1) {
+                    posts.splice(postIndex, 1);
+                    savePosts(posts);
+                    
+                    report.status = 'resolved';
+                    saveReports(reports);
+                    
+                    loadAdminReports();
+                    showSuccess('تم حذف المحتوى المُبلّغ عنه');
+                }
+            }
+        }
+
+        function dismissReport(reportId) {
+            const reports = getReports();
+            const report = reports.find(r => r.id === reportId);
+            
+            if (report) {
+                report.status = 'dismissed';
+                saveReports(reports);
+                loadAdminReports();
+                showSuccess('تم تجاهل البلاغ');
+            }
+        }
+
+        // Backup/Restore Functions
+        function exportData() {
+            const data = {
+                users: getUsers(),
+                posts: getPosts(),
+                friendships: getFriendships(),
+                friendRequests: getFriendRequests(),
+                messages: getMessages(),
+                reports: getReports(),
+                bannedPhones: getBannedPhones(),
+                exportDate: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showSuccess('تم تصدير البيانات بنجاح');
+        }
+
+        function importData() {
+            const file = document.getElementById('importData').files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (confirm('هل أنت متأكد من استيراد البيانات؟ سيتم استبدال جميع البيانات الحالية.')) {
+                        localStorage.setItem('users', JSON.stringify(data.users || []));
+                        localStorage.setItem('posts', JSON.stringify(data.posts || []));
+                        localStorage.setItem('friendships', JSON.stringify(data.friendships || []));
+                        localStorage.setItem('friendRequests', JSON.stringify(data.friendRequests || []));
+                        localStorage.setItem('messages', JSON.stringify(data.messages || []));
+                        localStorage.setItem('reports', JSON.stringify(data.reports || []));
+                        localStorage.setItem('bannedPhones', JSON.stringify(data.bannedPhones || []));
+                        
+                        loadAdminData();
+                        showSuccess('تم استيراد البيانات بنجاح');
+                    }
+                } catch (error) {
+                    showError(null, 'خطأ في قراءة ملف البيانات');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Utility Functions
+        function generateUserId() {
+            return 'U' + Math.random().toString(36).substr(2, 8).toUpperCase();
+        }
+
+        function generateId() {
+            return Math.random().toString(36).substr(2, 10);
+        }
+
+        function validateEgyptianPhone(phone) {
+            const phoneRegex = /^01[0-9]{9}$/;
+            return phoneRegex.test(phone);
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffTime = Math.abs(now - date);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 1) return 'اليوم';
+            if (diffDays === 2) return 'أمس';
+            if (diffDays <= 7) return `منذ ${diffDays} أيام`;
+            
+            return date.toLocaleDateString('ar-EG');
+        }
+
+        function formatTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleTimeString('ar-EG', {hour: '2-digit', minute: '2-digit'});
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        function showSuccess(message) {
+            showAlert(message, 'success');
+        }
+
+        function showError(elementId, message) {
+            if (elementId) {
+                const errorElement = document.getElementById(elementId);
+                errorElement.textContent = message;
+                errorElement.classList.remove('hidden');
+            } else {
+                showAlert(message, 'error');
+            }
+        }
+
+        function showAlert(message, type) {
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alert.style.position = 'fixed';
+            alert.style.top = '20px';
+            alert.style.right = '20px';
+            alert.style.zIndex = '9999';
+            alert.style.maxWidth = '400px';
+            
+            document.body.appendChild(alert);
+            
+            setTimeout(() => {
+                if (alert.parentNode) {
+                    alert.parentNode.removeChild(alert);
+                }
+            }, 3000);
+        }
+
+        function clearErrors() {
+            const errorElements = document.querySelectorAll('.alert-error');
+            errorElements.forEach(el => el.classList.add('hidden'));
+        }
+
+        function forgotPassword() {
+            alert('لاستعادة كلمة المرور، يرجى التواصل مع المشرف أو إنشاء حساب جديد.');
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            currentUser = null;
+            currentChat = null;
+            showAuthScreen();
+            showSuccess('تم تسجيل الخروج بنجاح');
+        }
+
+        function closeModal() {
+            document.getElementById('genericModal').style.display = 'none';
+        }
+
+        function loadData() {
+            // Initialize with sample data if empty
+            if (!localStorage.getItem('users')) {
+                console.log('تم تهيئة النظام بنجاح');
+            }
+        }
+
+        // Close menus when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('[id^="postMenu-"]') && !e.target.matches('button[onclick^="togglePostMenu"]')) {
+                document.querySelectorAll('[id^="postMenu-"]').forEach(menu => {
+                    menu.classList.add('hidden');
+                });
+            }
+        });
+
+        // Handle hash routing
+        window.addEventListener('hashchange', function() {
+            const hash = window.location.hash;
+            if (hash.startsWith('#/post/')) {
+                const postId = hash.split('/')[2];
+                // Navigate to post (could be implemented to highlight specific post)
+                console.log('Navigate to post:', postId);
+            }
+        });
+    </script>
+</body>
+</html>
